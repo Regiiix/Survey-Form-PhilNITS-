@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#1e3a5f">
+    <meta name="description" content="Philnits Survey Form for Saint Joseph College Maasin City CS & IT Students">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>SJC Maasin - Philnits Survey Form</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <main>
+        <h1 id="title">Philnits Taker Survey Form</h1>
+        <p id="description">Saint Joseph College Maasin City - CS & IT Students Feedback Form</p>
+        
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p class="progress-text">0% completed</p>
+        </div>
+
+        <form action="" id="survey-form">
+            <fieldset>
+                <legend>Personal Information</legend>
+                <div class="form-group">
+                    <label for="name" id="name-label">Name:</label>
+                    <input id="name" name="name" type="text" required placeholder="Enter your full name" aria-required="true">
+                    <span class="error-message"></span>
+                </div>
+                <div class="form-group">
+                    <label for="email" id="email-label">Email:</label>
+                    <input type="email" name="email" id="email" required placeholder="Enter your email" aria-required="true">
+                    <span class="error-message"></span>
+                </div>
+                <div class="form-group">
+                    <label for="course" id="course-label">Course:</label>
+                    <select name="course" id="course" required aria-required="true">
+                        <option value="" disabled selected>Select your course</option>
+                        <option value="BSCS">BS Computer Science (BSCS)</option>
+                        <option value="BSIT">BS Information Technology (BSIT)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="year-level" id="year-label">Year Level:</label>
+                    <select name="year_level" id="year-level" required aria-required="true">
+                        <option value="" disabled selected>Select your year level</option>
+                        <option value="1">1st Year</option>
+                        <option value="2">2nd Year</option>
+                        <option value="3">3rd Year</option>
+                        <option value="4">4th Year</option>
+                        <option value="graduate">Graduate</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Philnits Experience</legend>
+                <div class="form-group">
+                    <label for="dropdown">Have you taken the Philnits exam before?</label>
+                    <select name="taken_before" id="dropdown">
+                        <option value="" disabled selected>Select an option</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <!-- Conditional Fields - Only shown when "Yes" is selected -->
+                <div class="form-group conditional-field">
+                    <label for="exam-level">Which Philnits level did you take?</label>
+                    <select name="exam_level" id="exam-level">
+                        <option value="" disabled selected>Select exam level</option>
+                        <option value="FE">Fundamental Engineering (FE)</option>
+                        <option value="IP">Information Processing (IP)</option>
+                    </select>
+                </div>
+
+                <div class="form-group conditional-field">
+                    <label for="number" id="number-label">Your Score (0-180):</label>
+                    <input type="number" name="score" id="number" min="0" max="180" placeholder="Enter your score">
+                    <span class="error-message"></span>
+                </div>
+
+                <div class="form-group conditional-field">
+                    <p>Did you pass the exam?</p>
+                    <div class="radio-group">
+                        <label><input type="radio" value="yes" name="passed_test"> Yes, I passed</label>
+                        <label><input type="radio" value="no" name="passed_test"> No, not yet</label>
+                    </div>
+                </div>
+
+                <div class="form-group conditional-field">
+                    <p>Rate the exam difficulty:</p>
+                    <div class="rating-group">
+                        <input type="radio" id="star5" name="difficulty" value="5">
+                        <label for="star5" title="Very Hard">&#9733;</label>
+                        <input type="radio" id="star4" name="difficulty" value="4">
+                        <label for="star4" title="Hard">&#9733;</label>
+                        <input type="radio" id="star3" name="difficulty" value="3">
+                        <label for="star3" title="Moderate">&#9733;</label>
+                        <input type="radio" id="star2" name="difficulty" value="2">
+                        <label for="star2" title="Easy">&#9733;</label>
+                        <input type="radio" id="star1" name="difficulty" value="1">
+                        <label for="star1" title="Very Easy">&#9733;</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Preparation</legend>
+                <div class="form-group">
+                    <label for="prep-time">How long did you prepare for the exam?</label>
+                    <select name="prep_time" id="prep-time">
+                        <option value="" disabled selected>Select preparation time</option>
+                        <option value="less_than_week">Less than a week</option>
+                        <option value="1_2_weeks">1-2 weeks</option>
+                        <option value="1_month">1 month</option>
+                        <option value="2_3_months">2-3 months</option>
+                        <option value="more_than_3_months">More than 3 months</option>
+                        <option value="not_prepared">Haven't prepared yet</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <p>Which resources did you use? (Select all that apply)</p>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="resources" value="books"> Textbooks/Books</label>
+                        <label><input type="checkbox" name="resources" value="online_courses"> Online Courses</label>
+                        <label><input type="checkbox" name="resources" value="past_exams"> Past Exam Papers</label>
+                        <label><input type="checkbox" name="resources" value="youtube"> YouTube Videos</label>
+                        <label><input type="checkbox" name="resources" value="study_groups"> Study Groups</label>
+                        <label><input type="checkbox" name="resources" value="tutoring"> Tutoring/Review Center</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <p>Which topics did you find most challenging? (Select all that apply)</p>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="challenging_topics" value="algorithms"> Algorithm Design</label>
+                        <label><input type="checkbox" name="challenging_topics" value="database"> Database Management</label>
+                        <label><input type="checkbox" name="challenging_topics" value="networking"> Network Technology</label>
+                        <label><input type="checkbox" name="challenging_topics" value="security"> Information Security</label>
+                        <label><input type="checkbox" name="challenging_topics" value="project_mgmt"> Project Management</label>
+                        <label><input type="checkbox" name="challenging_topics" value="software_eng"> Software Engineering</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Comments & Suggestions</legend>
+                <div class="form-group">
+                    <label for="comments">Share your experience or tips for future takers:</label>
+                    <textarea name="comments" id="comments" placeholder="Enter your comments, suggestions, or tips here..."></textarea>
+                </div>
+            </fieldset>
+
+            <button id="submit" type="submit">
+                <span class="spinner"></span>
+                <span class="btn-text">Submit Survey</span>
+            </button>
+        </form>
+
+        <!-- Success Message -->
+        <div class="success-message">
+            <div class="checkmark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h2>Thank You!</h2>
+            <p>Your survey has been submitted successfully.</p>
+            <p>Your feedback will help improve the Philnits preparation program at SJC Maasin.</p>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
